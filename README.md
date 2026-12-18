@@ -2,7 +2,7 @@
 
 Checks to run before a Laravel app goes live, and again when you take over an existing one. Written for a Linux server you manage yourself.
 
-![Laravel 13](https://img.shields.io/badge/Laravel-13-1c1917) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-1c1917) [![Script test](https://img.shields.io/github/actions/workflow/status/nileshkushvaha/laravel-production-checklist/tests.yml?branch=main&label=script%20test)](https://github.com/nileshkushvaha/laravel-production-checklist/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-b42318)](LICENSE)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-1c1917) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-1c1917) [![MIT licence](https://img.shields.io/badge/licence-MIT-b42318)](LICENSE)
 
 ## Start with the quick check
 
