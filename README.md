@@ -2,6 +2,37 @@
 
 Checks to run before a Laravel app goes live, and again when you take over an existing one. Written for a Linux server you manage yourself.
 
+![Laravel 13](https://img.shields.io/badge/Laravel-13-1c1917) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-1c1917) [![MIT licence](https://img.shields.io/badge/licence-MIT-b42318)](LICENSE)
+
+## Start with the quick check
+
+[`check.sh`](check.sh) looks at a live site from the outside, the way a stranger would. It only reads pages and changes nothing. Use it on sites you are responsible for.
+
+```bash
+git clone https://github.com/nileshkushvaha/laravel-production-checklist.git
+cd laravel-production-checklist
+./check.sh https://example.com
+```
+
+This is the result for a site with three mistakes:
+
+```text
+ok    HTTP redirects to HTTPS
+ok    The certificate is valid for 14 more days
+FAIL  .env is open to everyone: https://example.com/.env
+ok    The git folder is not public
+ok    The log file is not public
+ok    Telescope is not public
+ok    Horizon is not public
+FAIL  APP_DEBUG is on
+FAIL  The session cookie is not marked Secure (SESSION_SECURE_COOKIE)
+ok    The health route /up answers
+```
+
+It needs only `bash`, `curl` and `openssl`. It ends with an error code when something fails, so you can also run it after a deploy. Most of the list below cannot be seen from outside, so a clean result is a start and not the end.
+
+## The checklist
+
 **Contents:** [Security](#security) · [Queues and scheduler](#queues-and-scheduler) · [Database](#database) · [Backups](#backups) · [Deployment](#deployment) · [Monitoring](#monitoring) · [Upgrade from Laravel 12 to 13](#upgrade-from-laravel-12-to-13)
 
 **Short on time?** Check these five first:
@@ -170,6 +201,8 @@ This is a summary of the steps that most often matter. Read the [official upgrad
 - [ ] Deploy at a quiet time, restart the workers, and watch the error tracker for a day.
 
 ## Corrections
+
+`./test.sh` runs the script against a careless site and a careful one. It needs PHP.
 
 Found a mistake or a missing check? Please open an issue.
 
